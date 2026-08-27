@@ -17,3 +17,9 @@ gradle clean zipMod jarMod jarAndroid
 ~~~
 
 The generated desktop, universal, and Android artifacts are written to the project build output.
+
+## Docs / 文档
+
+Project documentation (architecture, development, release, testing, glossary): [docs/README.md](docs/README.md).
+
+项目文档（架构、开发、发布、测试、术语表）见 [docs/README.md](docs/README.md)。
