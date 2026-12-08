@@ -81,6 +81,7 @@ public final class FieldDispatcher{
             if(!records.isEmpty()) sweepStaleRecords(true);
             return;
         }
+    }
 
         long now = System.currentTimeMillis();
         if(scanCooldownUntilMs > 0L && now < scanCooldownUntilMs) return;

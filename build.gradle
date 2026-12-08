@@ -36,11 +36,14 @@ dependencies{
     // Prefer building against a local Mindustry source checkout (as an included subproject).
     if(explicitMindustryJar){
         compileOnly files(explicitMindustryJar)
+        testImplementation files(explicitMindustryJar)
     }else if(rootProject.findProject(":core") != null){
         compileOnly project(":core")
+        testImplementation project(":core")
     }else{
         // Standalone build: fetch Mindustry core from JitPack.
         compileOnly "com.github.Anuken.MindustryJitpack:core:$mindustryVersion"
+        testImplementation "com.github.Anuken.MindustryJitpack:core:$mindustryVersion"
     }
 
     // Chinese -> pinyin conversion.
@@ -49,6 +52,9 @@ dependencies{
 
 tasks.withType(JavaCompile).configureEach{
     options.encoding = "UTF-8"
+}
+
+tasks.named("compileJava", JavaCompile).configure{
     // Mindustry Android requires Java 8 bytecode.
     if(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_1_9)){
         options.release.set(8)
@@ -351,4 +357,16 @@ tasks.register("deploy"){
     description = "Builds merged desktop+android jar and zip artifacts."
     dependsOn tasks.named("jarMerged")
     dependsOn tasks.named("zipMerged")
+}
+
+tasks.register("pinyinScopeContextTest", JavaExec){
+    group = "verification"
+    description = "Runs the PinyinSearchSupport scene-scope regression test."
+    dependsOn tasks.named("testClasses")
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass.set("pinyinsearchsupport.ui.PinyinScopeContextTest")
+}
+
+tasks.named("test").configure{
+    dependsOn tasks.named("pinyinScopeContextTest")
 }
